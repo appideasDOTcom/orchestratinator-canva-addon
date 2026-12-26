@@ -1,0 +1,93 @@
+{
+  "manifest_version": 1,
+  "id": "canva",
+  "name": "For Canva",
+  "version": "2.3.0",
+  "description": "Works with Canva: ask your agents to make a design, change one, export it or answer its comments, with Canva's own tools.",
+  "author": {
+    "name": "APP(ideas)",
+    "url": "https://appideas.com"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "sites": [
+    "canva.com"
+  ],
+  "shared_floors": false,
+  "server": {
+    "type": "remote",
+    "url": "https://mcp.canva.com/mcp",
+    "scopes": [
+      "design:meta:read",
+      "design:content:read",
+      "design:content:write",
+      "folder:read",
+      "folder:write",
+      "asset:read",
+      "asset:write",
+      "comment:read",
+      "comment:write",
+      "brandtemplate:meta:read",
+      "brandkit:read"
+    ],
+    "tools": [
+      "search-designs",
+      "read-design",
+      "get-design-pages",
+      "get-assets",
+      "resolve-shortlink",
+      "search-folders",
+      "list-folder-items",
+      "list-comments",
+      "list-replies",
+      "list-brand-kits",
+      "search-brand-templates",
+      "get-export-formats",
+      "export-design",
+      "create-design",
+      "get-create-design-async-job",
+      "copy-design",
+      "merge-designs",
+      "resize-design",
+      "import-design-from-url",
+      "create-design-from-brand-template",
+      "edit-design",
+      "upload-asset-from-url",
+      "create-upload-url",
+      "generate-image",
+      "get-generate-image-job",
+      "remove-background",
+      "comment-on-design",
+      "reply-to-comment",
+      "create-folder",
+      "move-item-to-folder"
+    ],
+    "everyday": [
+      "search-designs",
+      "read-design",
+      "get-design-pages",
+      "get-assets",
+      "resolve-shortlink",
+      "search-folders",
+      "list-folder-items",
+      "list-comments",
+      "list-replies",
+      "list-brand-kits",
+      "search-brand-templates",
+      "get-export-formats",
+      "export-design",
+      "get-create-design-async-job",
+      "copy-design",
+      { "tool": "merge-designs", "unless": ["design_id"] },
+      "create-design-from-brand-template",
+      { "tool": "edit-design", "unless": ["finalize"] },
+      "get-generate-image-job",
+      "comment-on-design",
+      "reply-to-comment",
+      "create-folder"
+    ]
+  },
+  "compatibility": {
+    "orchestratinator": ">=0.20.0"
+  }
+}

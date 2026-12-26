@@ -6,19 +6,27 @@ An add-on that will connect the APP(ideas) Orchestratinator
 This file is the repo's brief: rulings, their reasons, and what is undecided.
 Keep it current in the same pass as the change that makes it untrue.
 
-## State, 2026-12-25
+## State, 2026-12-26
 
-**Onboarded, nothing built.** There is no `addon/` folder, no design and no
-decision about Canva yet. The operator has not said what the add-on should do.
-Wait for that; don't start from the list below unasked.
+**Version 2.3.0 is packed for the list and not listed yet.** Reviewed by the list's
+owner, called on real Canva on its own eleven scopes, and used by real agents in the
+app. The listing waits for one check: a floor with a guest, on a real sign-in. The
+operator asked for this add-on on 2026-12-26, in a round with Sentry, Notion and
+Linear that `coordinator-2` leads. `addon/` is "For Canva": a sign-in, 30 tools, no
+window. `docs/design.md` has the choices and why, and what is open; `docs/testing.md`
+has what was seen.
 
-Undecided, all of it:
+Ruled by the operator on 2026-12-26 (message 20214):
 
-- What people want their agents to do in Canva.
-- Sign-in or connector (see "The first decision").
-- Which tools, and which run without asking.
-- License, author line, version, and whether it has a window. The rulings on
-  these below were given for Jira and Trello by name.
+- The name is **"For Canva"**, because Canva's policy (2.1) allows only wording like
+  that. The id is `canva`.
+- **It is kept off floors with guests**, because Canva's policy (6.2) forbids agents
+  running on another person's sign-in: `"shared_floors": false` in the manifest.
+  No listing before that has been seen to work in the app.
+- **The version for the list is 2.3.0** (20376). If a sentence changes before the
+  listing, the number stays; once it is listed, a change is a new version.
+- Making a design asks each time. License MIT, author "APP(ideas)".
+- Only the scopes the tools need (policy 4.2): eleven, not the server's sixteen.
 
 ## Who you are here
 
@@ -75,18 +83,13 @@ folder. A **floor** is one project, a **desk** is an agent's place on it, and th
 The steps, from the first question to a listed version, are in the
 `build-the-addon` skill.
 
-## The first decision: sign-in or connector
+## A sign-in, not a connector
 
-Settle this **before writing any code**. The Jira add-on built a whole connector,
-twelve tools and 60 test rows, and a sign-in then replaced it.
-
-- **Sign-in** (`server.type` `"remote"`): Canva would have to run an MCP server that
-  lets a program register itself with no secret. The add-on is then a manifest, an
-  icon and a README, with no code and nothing for a person to type.
-- **Connector** (`"node"`): one JavaScript file, with keys typed into settings.
-
-The operator wants the fewest things to type and no prompt for an expected
-action, so a sign-in is preferred where it is possible.
+Settled 2026-12-26 on paper: `https://mcp.canva.com/mcp` lets a program register
+itself with no secret, all under `canva.com` (Trello's `can-sign-in.mjs`: yes).
+Canva's developer pages name another address, `https://api.canva.com/connect/v1/mcp`,
+which has no registration, and none of those read names ours. If the sign-in stops
+working, look there first.
 
 ## Rulings that hold for every add-on
 
@@ -112,8 +115,10 @@ exception, that rewording may lose the old words, is Trello's alone.
   folder or design by name, never by position. A writer takes its target as a
   required argument. A test run writes only to what it made itself, and nothing it
   read comes into this repo.
-- No Canva account or team has been named as safe to test in. Ask before any run
-  on a real one.
+- For the round of 2026-12-26 the operator allowed tests on their own account
+  (message 20185): a test makes its own items with "Orchestratinator test" in the
+  name and changes or deletes only those; the rest may be read, never changed.
+  `coordinator-2` holds the sign-in and makes the calls. After the round, ask again.
 - A person does every sign-in and types every key, in the app. Real credentials
   never enter this repo, a log, a command line or the channel.
 - Every outbound request has a timeout.

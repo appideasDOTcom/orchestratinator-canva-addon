@@ -1,0 +1,282 @@
+{
+  "about": "Names only, written for this repository on 2026-12-26 from the tool list Canva's server answered with that day (41 tools): the tools the add-on may name, and what was decided for every argument of each tool that changes something. 'asks' belongs in the manifest's unless; 'runs' was read and may run without asking. 'everyday': false means the whole tool asks at every call, and 'why' says why. Every tool also takes user_intent, a sentence on what the person is trying to do.",
+  "tools": [
+    {
+      "name": "search-designs"
+    },
+    {
+      "name": "read-design"
+    },
+    {
+      "name": "get-design-pages"
+    },
+    {
+      "name": "get-assets"
+    },
+    {
+      "name": "resolve-shortlink"
+    },
+    {
+      "name": "search-folders"
+    },
+    {
+      "name": "list-folder-items"
+    },
+    {
+      "name": "list-comments"
+    },
+    {
+      "name": "list-replies"
+    },
+    {
+      "name": "list-brand-kits"
+    },
+    {
+      "name": "search-brand-templates"
+    },
+    {
+      "name": "get-export-formats"
+    },
+    {
+      "name": "export-design"
+    },
+    {
+      "name": "create-design",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Generating can use up an allowance in the person's Canva account, which nobody can give back.",
+      "required": [
+        "brief"
+      ],
+      "runs": [
+        "brief",
+        "format",
+        "brand_kit_id",
+        "references",
+        "outline",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "get-create-design-async-job"
+    },
+    {
+      "name": "copy-design",
+      "writes": true,
+      "asks": [],
+      "required": [
+        "design_id"
+      ],
+      "runs": [
+        "design_id",
+        "page_numbers",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "merge-designs",
+      "writes": true,
+      "asks": [
+        "design_id"
+      ],
+      "why": "design_id names an existing design to change, and one of the operations deletes pages for good. Without it the call makes a new design.",
+      "required": [
+        "type",
+        "operations"
+      ],
+      "runs": [
+        "type",
+        "title",
+        "operations",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "resize-design",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Makes a copy, but uses up a resize allowance.",
+      "required": [
+        "design_id",
+        "design_type"
+      ],
+      "runs": [
+        "design_id",
+        "design_type",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "import-design-from-url",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Canva fetches the address, so words in an address can leave the computer. The prompt shows the address.",
+      "required": [
+        "url",
+        "name"
+      ],
+      "runs": [
+        "url",
+        "name",
+        "intended_design_type",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "create-design-from-brand-template",
+      "writes": true,
+      "asks": [],
+      "required": [
+        "brand_template_id"
+      ],
+      "runs": [
+        "brand_template_id",
+        "page_numbers",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "edit-design",
+      "writes": true,
+      "asks": [
+        "finalize"
+      ],
+      "why": "One tool prepares, saves and drops an edit. finalize is the only argument that saves; Canva's schema says a commit is permanent and can't be undone. keep_open and cancel are values of the same argument, so a call that gives those asks too.",
+      "required": [
+        "transaction_id"
+      ],
+      "runs": [
+        "transaction_id",
+        "page_index",
+        "operations",
+        "is_responsive",
+        "is_empty",
+        "is_editable",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "upload-asset-from-url",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Canva fetches the address, as for import-design-from-url.",
+      "required": [
+        "url",
+        "name"
+      ],
+      "runs": [
+        "url",
+        "name",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "create-upload-url",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Gives an address that a file on the computer can be sent to.",
+      "required": [],
+      "runs": [
+        "user_intent"
+      ]
+    },
+    {
+      "name": "generate-image",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "As for create-design.",
+      "required": [
+        "prompt"
+      ],
+      "runs": [
+        "prompt",
+        "imageReferences",
+        "aspectRatio",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "get-generate-image-job"
+    },
+    {
+      "name": "remove-background",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "Makes a new image, and may use up an allowance: Canva's page does not say.",
+      "required": [
+        "sourceMedia"
+      ],
+      "runs": [
+        "sourceMedia",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "comment-on-design",
+      "writes": true,
+      "asks": [],
+      "required": [
+        "design_id",
+        "message_plaintext"
+      ],
+      "runs": [
+        "design_id",
+        "message_plaintext",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "reply-to-comment",
+      "writes": true,
+      "asks": [],
+      "required": [
+        "design_id",
+        "comment_id",
+        "message_plaintext"
+      ],
+      "runs": [
+        "design_id",
+        "comment_id",
+        "message_plaintext",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "create-folder",
+      "writes": true,
+      "asks": [],
+      "required": [
+        "name",
+        "parent_folder_id"
+      ],
+      "runs": [
+        "name",
+        "parent_folder_id",
+        "user_intent"
+      ]
+    },
+    {
+      "name": "move-item-to-folder",
+      "writes": true,
+      "everyday": false,
+      "asks": [],
+      "why": "A folder can be shared, so a move can change who sees the item. Both arguments are always given, so the whole tool asks.",
+      "required": [
+        "item_id",
+        "to_folder_id"
+      ],
+      "runs": [
+        "item_id",
+        "to_folder_id",
+        "user_intent"
+      ]
+    }
+  ]
+}

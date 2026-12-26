@@ -5,8 +5,10 @@ description: The whole job of making the Canva add-on, in order. Covers deciding
 
 # Making the add-on
 
-**Nothing here has been done for Canva yet.** It is what the Jira and Trello
-add-ons' notes and files say, read on 2026-12-25. When a step has been done here,
+**Steps 1 to 6 were done for Canva on 2026-12-26**, and part of 7: `docs/design.md`
+and `docs/testing.md` have what was seen. The steps themselves are still as the Jira
+and Trello add-ons' notes say, read on 2026-12-25. What Canva taught: its public
+pages name tools its server doesn't have, so take names from the server's list only. When a step has been done here,
 rewrite it with what was seen. The rules are the add-ons repository's REFERENCE.md;
 this is the order, and what that page doesn't say.
 
@@ -123,3 +125,24 @@ operator signed in.
 - Listing is a pull request, so it needs the operator's yes, naming the branch,
   commit, push and pull request. The Jira repo's `release-to-list` skill has the
   steps. The operator merges.
+
+## What Canva's server taught (seen 2026-12-26)
+
+- **A call's schema can promise more than the server does.** `merge-designs` takes a
+  list of operations and refuses more than one.
+- **A tool list can carry scopes.** Some tools have `_meta.securitySchemes`. An empty
+  list there means the tool needs none. Look before asking for a sign-in.
+- **To test a scope and add nothing,** give the tool something that can't succeed: an
+  address with no file, an id that doesn't exist. A scope fault shows, a "not found"
+  means it passed. It doesn't show that the tool works.
+- **A refusal can be an answer that isn't marked as an error.** A failed import has
+  `isError` unset and `"status":"failed"` in its text. Read the text.
+- **An empty answer from a script is not an answer.** Nine calls once failed before they
+  reached Canva, on a renewal answered 429, and the script printed them as "no items".
+- **Read the design back after each change.** A new design can be missing from
+  `search-designs` for some minutes; `list-folder-items` has it at once.
+- **Copies keep the name.** Rename a copy at once (`edit-design`, `update_title`), or two
+  test items can't be told apart by name.
+- **Before the round ends, look up what is left in the account,** by folder and by
+  search. What the notes said was not all of it.
+- An upload address takes a file from `curl`; Python's own client was answered 403.
