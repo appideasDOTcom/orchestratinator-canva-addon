@@ -78,7 +78,7 @@ forbids a public add-on or describes an approval. What they ask, and where it st
 
 | Rule | Here |
 |---|---|
-| 6.2: shared agents must not run on another person's sign-in | The operator ruled: keep it off shared floors. The manifest says `"shared_floors": false`, and the app then gives the tools to no agent on a floor with guests. Seen with real agents on a stand-in service, on macOS and Windows (20310, 20315); with a real sign-in it is still owed. It doesn't cover "Canva-derived outputs", which 6.2 also names: a guest who comes later can read what agents wrote before. The README says so |
+| 6.2: shared agents must not run on another person's sign-in | The operator ruled: keep it off shared floors. The manifest says `"shared_floors": false`, and the app then gives the tools to no agent on a floor with guests. Seen on a stand-in service, on macOS and Windows (20310, 20315), and with a real sign-in (20411). It doesn't cover "Canva-derived outputs", which 6.2 also names: a guest who comes later can read what agents wrote before. The README says so |
 | 4.2: only the scopes that are needed | Eleven of sixteen |
 | 2.1: "for Canva", "works with Canva", no endorsement | The operator named it "For Canva". The id is `canva` |
 | 2.2: only approved logos, unaltered | The icon is our own mark |
@@ -91,6 +91,7 @@ automated reading, so a person has to open it.
 
 ## Open
 
-1. The shared-floor setting, with a real sign-in and a guest on the floor.
-2. Whether a person can bring back a design after a saved edit.
-3. Canva's Developer Terms, which a person has to open.
+1. Whether a person can bring back a design after a saved edit.
+2. Canva's Developer Terms, which a person has to open. They win over the policy.
+3. Whether `shared_floors` is enough for 6.2's "Canva-derived outputs": a guest who comes
+   later can read what agents wrote before. The operator's to judge before the listing.

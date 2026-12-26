@@ -19,17 +19,18 @@ N24=$(ls -d "$HOME"/.nvm/versions/node/v24.*/bin | tail -1); export PATH="$N24:$
 
 ## A copy to work in
 
-The add-ons repository is read-only for this agent. From this repo's root, with it
-checked out beside this one:
+Take the public repository's `main`, fresh each time: the tools change. From this
+repo's root:
 
 ```sh
-mkdir -p .scratch
-rsync -a --delete --exclude .git ../orchestratinator-add-ons/ .scratch/orchestratinator-add-ons/
+rm -rf .scratch/orchestratinator-add-ons
+git clone -q --depth 1 --branch main https://github.com/appideasDOTcom/orchestratinator-add-ons.git .scratch/orchestratinator-add-ons
 cd .scratch/orchestratinator-add-ons
 ```
 
-Without it, clone https://github.com/appideasDOTcom/orchestratinator-add-ons. Copy
-again before each use: the tools change. `cd` carries over to the next command, so
+**Not the checkout beside this one.** It can be on `develop`, which was behind `main` on
+2026-12-26: its tools refused good add-ons with "shared_floors is not a field of
+manifest_version 1." `cd` carries over to the next command, so
 go back to the root after.
 
 ## The tools

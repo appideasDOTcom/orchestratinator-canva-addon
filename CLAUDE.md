@@ -10,7 +10,10 @@ Keep it current in the same pass as the change that makes it untrue.
 
 **Version 2.3.0 is packed for the list and not listed yet.** Reviewed by the list's
 owner, called on real Canva on its own eleven scopes, and used by real agents in the
-app. The listing waits for one check: a floor with a guest, on a real sign-in. The
+app; the floor with a guest passed on a real sign-in. **It waits for QA, which the
+operator opens, and then for the operator's go.** Until then nothing in `addon/`
+changes unless QA asks, and no pull request is opened. The list branch starts from the
+public repository's `main`, not `develop` (20411). The
 operator asked for this add-on on 2026-12-26, in a round with Sentry, Notion and
 Linear that `coordinator-2` leads. `addon/` is "For Canva": a sign-in, 30 tools, no
 window. `docs/design.md` has the choices and why, and what is open; `docs/testing.md`
@@ -22,7 +25,7 @@ Ruled by the operator on 2026-12-26 (message 20214):
   that. The id is `canva`.
 - **It is kept off floors with guests**, because Canva's policy (6.2) forbids agents
   running on another person's sign-in: `"shared_floors": false` in the manifest.
-  No listing before that has been seen to work in the app.
+  Seen to work in the app.
 - **The version for the list is 2.3.0** (20376). If a sentence changes before the
   listing, the number stays; once it is listed, a change is a new version.
 - Making a design asks each time. License MIT, author "APP(ideas)".
@@ -47,7 +50,8 @@ Ruled by the operator on 2026-12-26 (message 20214):
 | `orchestratinator-add-ons` | The public list, its guide, template and tools |
 | `coordinator-2` | The app, and contract `board.addons` |
 | `orchestratinator-trello-addon`, `orchestratinator-jira-addon` | How the first two add-ons were made |
-| `appideas-designer` | The icon |
+| `appideas-designer` | The icon, and the words people read |
+| `orchestratinator-desktop-dev` | A run in the app with real agents |
 | `appideas-qa` | The audit before a release |
 | `sentry-addon`, `notion-addon`, `orchestratinator-linear-addon` | Started the same day as this one, on add-ons of their own |
 
@@ -85,8 +89,8 @@ The steps, from the first question to a listed version, are in the
 
 ## A sign-in, not a connector
 
-Settled 2026-12-26 on paper: `https://mcp.canva.com/mcp` lets a program register
-itself with no secret, all under `canva.com` (Trello's `can-sign-in.mjs`: yes).
+Settled and seen to work on 2026-12-26: `https://mcp.canva.com/mcp` lets a program
+register itself with no secret, all under `canva.com`.
 Canva's developer pages name another address, `https://api.canva.com/connect/v1/mcp`,
 which has no registration, and none of those read names ours. If the sign-in stops
 working, look there first.
@@ -100,12 +104,9 @@ working, look there first.
 | A listed version never changes, its README included. A change is a new version | The list |
 | Nothing goes on the public list without a pull request, which is git and so the operator's | Operator |
 
-Given for Jira and Trello only. Expect the same here, and confirm before relying
-on it: license MIT; author "APP(ideas)", `https://appideas.com`; tools only, no
-window; the operator picks the version number for the list. The operator also let
-guests on a floor use Jira as the person who added it, with a warning in the
-README; the list's REFERENCE now describes that for every add-on. Trello's
-exception, that rewording may lose the old words, is Trello's alone.
+Rulings of the other add-ons don't carry over. Jira lets guests on a floor use it as
+the person who added it, and Trello lets an agent lose old words by rewording. Neither
+holds here.
 
 ## Canva is another company's service
 
@@ -118,7 +119,8 @@ exception, that rewording may lose the old words, is Trello's alone.
 - For the round of 2026-12-26 the operator allowed tests on their own account
   (message 20185): a test makes its own items with "Orchestratinator test" in the
   name and changes or deletes only those; the rest may be read, never changed.
-  `coordinator-2` holds the sign-in and makes the calls. After the round, ask again.
+  That round's sign-ins are ended: ask again before any other run. What it left there is
+  listed in `docs/testing.md`.
 - A person does every sign-in and types every key, in the app. Real credentials
   never enter this repo, a log, a command line or the channel.
 - Every outbound request has a timeout.
@@ -150,5 +152,6 @@ exception, that rewording may lose the old words, is Trello's alone.
 | Copies to work in; nothing that matters | `.scratch/` (git ignores it) |
 | Another company's text, readings, sent submissions | `.captures/` (git ignores it; this computer only, so don't delete it) |
 
-Skills: `channel-check` (reading the channel), `addon-kit` (the list's tools) and
-`build-the-addon` (the whole job in order, with what Jira and Trello learned).
+Skills: `channel-check` (reading the channel), `addon-kit` (the list's tools),
+`build-the-addon` (any change to the add-on, and when Canva changes its tools),
+`real-calls` (calling real Canva) and `release-to-list` (QA, the pull request, after).

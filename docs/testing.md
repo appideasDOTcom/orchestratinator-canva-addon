@@ -6,6 +6,7 @@
 |---|---|---|
 | `npm test` | The manifest names only tools in `test/canva-names.json` and asks where that file decided it should; the address, the eleven scopes, `sites`, the name and the shared-floor setting are as written down; the README's promises are there word for word. Broken copies are seen to fail | Whether Canva still has those tools, or whether a README sentence is true |
 | `node test/check-names.mjs addon test/canva-names.json <the server's list>` | The same, and every argument of every tool that changes something, held to the list the server answered with | That list needs a sign-in and is not kept in this repository |
+| `test/real-calls.test.mjs`, in `npm test` | `scripts/real-calls.mjs` tells a success from a refusal, a failed job, a missing scope and a call that never arrived, and makes no call twice | It uses a stand-in: the script itself has not been run on Canva |
 | `npm run lint` | ESLint's recommended rules and six more, with inline switches turned off | |
 | The add-ons list's `validate`, `pack`, `check` | The folder is a well-formed add-on | They call no tool |
 | Real calls (below) | What the tools do | What the app asks, and what an agent does with them |
@@ -83,14 +84,17 @@ tools were called on it, from the command line. **No answer named a missing scop
   Canva's tool list gives the first three an empty list of scopes. For resizing,
   Canva's REST page names `design:content:read` and `design:content:write`, which we ask for.
 
+## A floor with a guest, 2026-12-26
+
+`coordinator-2` reports it **passed** with real sign-ins (20411), and earlier with two real
+agents on a stand-in service, on macOS and Windows: the tools go when the guest comes and
+are back when the guest leaves. The desktop app's developer ran it, not this repository.
+
 ## Still to see
 
-1. **A floor with a guest, with a real sign-in: the tools are gone. The guest leaves:
-   they are back.** The listing rests on this one. The rule itself was seen with two
-   real agents on a stand-in service, on macOS and Windows.
-2. In the app: that `merge-designs` with `design_id` and the tools that always ask do ask.
-3. `create-design-from-brand-template` on an account that has a template.
-4. By a person: whether Canva's version history brings back the words from before a save.
+1. In the app: that `merge-designs` with `design_id` and the tools that always ask do ask.
+2. `create-design-from-brand-template` on an account that has a template.
+3. By a person: whether Canva's version history brings back the words from before a save.
 
 ## Left in the operator's account
 

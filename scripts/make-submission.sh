@@ -4,9 +4,10 @@
 #
 #   scripts/make-submission.sh <number> [<the add-ons repository>]
 #
-# The add-ons repository is taken from the folder beside this one when it is
-# not given. Node 24 or later must be the node on PATH. It ends with the two
-# sums to send, and with what differs from the submission before it.
+# The add-ons repository is the public one's main, fetched fresh, when no folder
+# is given. A checkout beside this one can be on an older branch, whose tools
+# refuse a good add-on. Node 24 or later must be the node on PATH. It ends with
+# the two sums to send, and with what differs from the submission before it.
 set -eu
 
 number=${1:-}
@@ -14,8 +15,9 @@ case "$number" in
   '' | 0* | *[!0-9]*) echo "Give the submission number, such as 6."; exit 2 ;;
 esac
 root=$(cd "$(dirname "$0")/.." && pwd)
-list=${2:-"$root/../orchestratinator-add-ons"}
-[ -f "$list/tools/pack.mjs" ] || { echo "No add-ons repository at $list. Give its path."; exit 2; }
+public=https://github.com/appideasDOTcom/orchestratinator-add-ons.git
+list=${2:-}
+[ -z "$list" ] || [ -f "$list/tools/pack.mjs" ] || { echo "No add-ons repository at $list."; exit 2; }
 
 id=$(node -p "require('$root/addon/addon.json').id")
 version=$(node -p "require('$root/addon/addon.json').version")
@@ -26,7 +28,12 @@ bundle="$out/$id-$version-submission-$number.tgz"
 
 rm -rf "$copy"
 mkdir -p "$copy" "$out"
-rsync -a --exclude .git "$list/" "$copy/"
+if [ -n "$list" ]; then
+  rsync -a --exclude .git "$list/" "$copy/"
+else
+  git clone -q --depth 1 --branch main "$public" "$copy"
+  echo "The list's main, $(git -C "$copy" rev-parse --short HEAD)"
+fi
 
 cd "$copy"
 node tools/validate.mjs "$root/addon"
