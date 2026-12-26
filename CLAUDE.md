@@ -10,9 +10,10 @@ Keep it current in the same pass as the change that makes it untrue.
 
 **Version 2.3.0 is packed for the list and not listed yet.** Reviewed by the list's
 owner, called on real Canva on its own eleven scopes, and used by real agents in the
-app; the floor with a guest passed on a real sign-in. **It waits for QA, which the
-operator opens, and then for the operator's go.** Until then nothing in `addon/`
-changes unless QA asks, and no pull request is opened. The list branch starts from the
+app; the floor with a guest passed on a real sign-in. **It passed QA on 2026-12-26** (20471): the
+four findings were in the tests and are closed, and `addon/` did not change
+(`docs/qa-audit-2026-12-26.md`). It waits for the operator's go. Until then nothing in
+`addon/`, `test/` or `scripts/` changes, and no pull request is opened. The list branch starts from the
 public repository's `main`, not `develop` (20411). The
 operator asked for this add-on on 2026-12-26, in a round with Sentry, Notion and
 Linear that `coordinator-2` leads. `addon/` is "For Canva": a sign-in, 30 tools, no

@@ -52,6 +52,23 @@ test('a tool that runs without asking and is not offered fails the check', () =>
   assert.match(said, /publish-brand-template runs without asking and is not in server\.tools/);
 });
 
+// Manifests whose fault a reader could miss: each has to be named for what it is.
+const faults = {
+  'a tool offered twice': [(server) => { server.tools.push('read-design'); }, 'read-design is in server.tools twice'],
+  'a tool that runs without asking, named twice': [(server) => { server.everyday.push('read-design'); }, 'read-design is in server.everyday twice'],
+  'an entry with no "unless"': [(server) => { delete conditional(server, 'edit-design').unless; }, 'edit-design is in server.everyday with no "unless" that can be read'],
+  'an "unless" that is not a list': [(server) => { conditional(server, 'edit-design').unless = 'finalize'; }, 'edit-design is in server.everyday with no "unless" that can be read'],
+  'an "unless" for a tool whose arguments no list gives': [(server) => { server.everyday[server.everyday.indexOf('read-design')] = { tool: 'read-design', unless: ['transaction_id'] }; }, 'read-design: no list gives its arguments, so its unless is unchecked'],
+  'a required argument in "unless"': [(server) => { conditional(server, 'edit-design').unless.push('transaction_id'); }, 'edit-design: "transaction_id" is required, so it always asks'],
+};
+for (const [what, [change, words]] of Object.entries(faults)) {
+  test(`${what} fails the check`, () => {
+    const { status, said } = broken(change);
+    assert.equal(status, 1, said);
+    assert.ok(said.includes(`WRONG  ${words}\n`), said);
+  });
+}
+
 for (const [tool, argument] of Object.entries(CONDITIONS)) {
   test(`${tool} asks with ${argument}, and leaving it out or misspelling it fails the check`, () => {
     assert.deepEqual(conditional(manifest().server, tool).unless, [argument]);
@@ -187,15 +204,17 @@ const promises = {
   'what runs without asking': 'agents on the floors you choose find, read and export designs, copy them or some of their pages, start new ones from a brand template, make folders, and add comments and replies, **without asking you**.',
   'a draft': 'An edit is a draft until it is saved, and your design doesn\'t change before that.',
   'an edit asks twice': 'An agent can change a draft without asking, but **expect to be asked twice for a small edit**: for the change, and to save it. Dropping a draft can ask too.',
+  'what the list of what asks is': 'They **still ask** before they:\n\n- **save an edit** to a design.',
   'saving asks': '- **save an edit** to a design. Canva says a saved edit can\'t be undone',
+  'who reads a comment': 'Everybody who can open a design can read its comments.',
   'an export link': '**An export is a link, and anyone who has the link can download the file** without signing in, until the link runs out.',
   'changing pages asks': '- **add, move or delete pages** in a design that is already there. Deleted pages are gone for good. Putting pages of several designs together asks too',
   'what goes to Canva': '**With each request, reading included, Canva also asks the agent for a sentence on what you are trying to do**, so a few words about your task go to Canva too.',
-  'spending asks': 'These can use up an allowance in your Canva account, and some need a paid Canva plan',
+  'spending asks': '- **make a design or an image with Canva\'s AI, take out a background, or resize a design.** These can use up an allowance in your Canva account, and some need a paid Canva plan',
   'files ask': '- **bring a file into Canva**, from a web address or from your computer',
   'moving asks': '- **move something to another folder.** If the folder is shared, other people may then see it',
   'a zip or a folder': 'If you add it from a zip or a folder, none of this applies: your agents ask as they do for any other tool.',
-  'other people\'s words': '**Text other people write in Canva reaches your agents.**',
+  'other people\'s words': '**Text other people write in Canva reaches your agents.** A comment or a design can hold words meant to steer an agent, and the agent can then act as you.',
   'shared floors': '**It stays off floors that have guests.** Agents there don\'t get these tools. What agents wrote on a floor before a guest came stays there, and the guest can read it.',
   'acting as you': 'The agents act as you, and can see and change what you can in Canva.',
   'what Canva can change': 'Canva can change what its tools do without a new version of this add-on.',

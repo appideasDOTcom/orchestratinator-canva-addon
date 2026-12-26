@@ -62,12 +62,14 @@ The promises are in `test/manifest.test.mjs` word for word: change both together
 
 ## Checks and a submission
 
-Node 24 first (`addon-kit`). The first four can run at once:
+Node 24 first (`addon-kit`). `test:breakages` starts many Node processes and took about
+two minutes on a busy Mac: run it alone, and give it a line for each new check.
 
 ```sh
 npm install
 npm test
 npm run lint
+npm run test:breakages
 node test/check-names.mjs addon test/canva-names.json .captures/<the newest list>.json
 scripts/make-submission.sh <next number>
 ```
@@ -86,4 +88,4 @@ scripts/make-submission.sh <next number>
 
 First `node ../orchestratinator-trello-addon/scripts/can-sign-in.mjs <address>`, then the
 service's policy, then its real tool list, and only then the design. Copy `scripts/` and
-`test/` from here; Trello's repo also has `test/breakages.mjs`, which this one doesn't.
+`test/` from here, `test/breakages.mjs` included.

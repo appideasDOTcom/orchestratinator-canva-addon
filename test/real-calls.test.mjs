@@ -1,7 +1,7 @@
 // real-calls.mjs against a stand-in caller. Nothing here reaches Canva.
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { after, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +23,7 @@ if (tool === 'copy-design') answer('{"design":{"id":"DCOPY"}}');
 else if (tool === 'read-design') answer(JSON.stringify(args));
 else if (tool === 'import-design-from-url') answer('{"job":{"status":"failed"}}');
 else if (tool === 'get-design-pages') answer('Not found', true);
+else if (tool === 'export-design') answer('Gone: https://files.example/' + 'a'.repeat(60) + ' was the link', true);
 else if (tool === 'list-comments') answer('Missing scopes: [comment:read]', true);
 else if (tool === 'search-designs') console.log(JSON.stringify({ ok: false, why: 'unreachable' }));
 else answer('{}');
@@ -79,10 +80,27 @@ for (const tool of ['create-design', 'generate-image', 'remove-background', 'res
   });
 }
 
+test('a long address in an answer is kept in its file and not printed', () => {
+  const { status, said, folder } = run([{ tool: 'export-design' }]);
+  assert.equal(status, 1);
+  assert.match(said, /^REFUSED {2}01 export-design: Gone: <address> was the link$/m);
+  assert.ok(!said.includes('files.example'), said);
+  assert.match(readFileSync(path.join(folder, '01-export-design.txt'), 'utf8'), /files\.example/);
+});
+
+// Windows keeps no such mode.
+test('an answer can be read by nobody else on the computer', { skip: process.platform === 'win32' }, () => {
+  const { folder } = run([{ tool: 'copy-design' }]);
+  assert.equal(statSync(path.join(folder, '01-copy-design.txt')).mode & 0o777, 0o600);
+});
+
 test('a folder that is there already, or is outside .captures, is refused', () => {
   const first = run([{ tool: 'copy-design' }]);
   assert.equal(run([{ tool: 'copy-design' }], { out: first.folder }).status, 2);
   const outside = run([{ tool: 'copy-design' }], { out: path.join(root, 'answers') });
   assert.equal(outside.status, 2);
   assert.match(outside.said, /inside \.captures/);
+  const itself = run([{ tool: 'copy-design' }], { out: captures });
+  assert.equal(itself.status, 2);
+  assert.match(itself.said, /inside \.captures/);
 });

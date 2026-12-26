@@ -7,11 +7,14 @@
 | `npm test` | The manifest names only tools in `test/canva-names.json` and asks where that file decided it should; the address, the eleven scopes, `sites`, the name and the shared-floor setting are as written down; the README's promises are there word for word. Broken copies are seen to fail | Whether Canva still has those tools, or whether a README sentence is true |
 | `node test/check-names.mjs addon test/canva-names.json <the server's list>` | The same, and every argument of every tool that changes something, held to the list the server answered with | That list needs a sign-in and is not kept in this repository |
 | `test/real-calls.test.mjs`, in `npm test` | `scripts/real-calls.mjs` tells a success from a refusal, a failed job, a missing scope and a call that never arrived, and makes no call twice | It uses a stand-in: the script itself has not been run on Canva |
+| `test/make-submission.test.mjs`, in `npm test` | `scripts/make-submission.sh` refuses what is not a submission number before it does anything | The packing |
+| `npm run test:breakages` | Each check goes red when what it holds is broken in a copy. An unbroken copy is seen green first | It runs when somebody runs it, and breaks only what its list names |
 | `npm run lint` | ESLint's recommended rules and six more, with inline switches turned off | |
 | The add-ons list's `validate`, `pack`, `check` | The folder is a well-formed add-on | They call no tool |
 | Real calls (below) | What the tools do | What the app asks, and what an agent does with them |
 
-Run them with Node 24 or later: `npm install`, `npm test`, `npm run lint`. For the
+Run them with Node 24 or later: `npm install`, `npm test`, `npm run lint`,
+`npm run test:breakages`. The audit before the listing is in `docs/qa-audit-2026-12-26.md`. For the
 list's tools, see https://github.com/appideasDOTcom/orchestratinator-add-ons.
 
 ## Real calls, 2026-12-26

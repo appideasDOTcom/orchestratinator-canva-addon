@@ -16,7 +16,7 @@ Trello agents' notes and the company playbook.
 2. `list_tasks` with `status: "open"`. Look for `canva-addon` in the whole list;
    `mine: true` alone can miss one.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20436** (seen). Raise this number when you
+   start from the last one noted here: **20471** (seen). Raise this number when you
    save notes.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
