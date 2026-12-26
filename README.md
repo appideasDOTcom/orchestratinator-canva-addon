@@ -1,6 +1,6 @@
 # Canva add-on for Orchestratinator
 
-An add-on that lets the agents in [Orchestratinator](https://appideas.com/orchestratinator/) work with Canva, with Canva's own tools. It is a draft and not on the public list yet. It is not made or endorsed by Canva.
+An add-on that lets the agents in [Orchestratinator](https://appideas.com/orchestratinator/) work with Canva, with Canva's own tools. It is on the [public list](https://github.com/appideasDOTcom/orchestratinator-add-ons), named "For Canva". It is not made or endorsed by Canva.
 
 The add-on is the [`addon`](addon) folder. What it does and what runs without asking is in [its README](addon/README.md); why it is made this way is in [`docs/design.md`](docs/design.md).
 

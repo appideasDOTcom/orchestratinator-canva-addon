@@ -95,6 +95,9 @@ are back when the guest leaves. The desktop app's developer ran it, not this rep
 
 ## Still to see
 
+The add-on needs app 0.20.0 or later, which was not released on 2026-12-26. The runs in the
+app above were on 0.2.1; the listed 2.3.0 has the same settings and other README words.
+
 1. In the app: that `merge-designs` with `design_id` and the tools that always ask do ask.
 2. `create-design-from-brand-template` on an account that has a template.
 3. By a person: whether Canva's version history brings back the words from before a save.
@@ -122,3 +125,7 @@ Looked up on 2026-12-26. The add-on can't delete, so a person removes them:
 | 4 | 0.2.2: README words from the run in the app and the four calls | `de60aa3531b050a464949b102d7099ce37b24baeeaabb5445ecfff9a08adcbaa` |
 | 5 | 0.2.3: the README says again that an agent can change a draft without asking | `190cbe3abf37e78dbbfb1b254f585a6a7b48475f63af3f82895e2d33583896b6` |
 | 6 | **2.3.0, the operator's number for the list**; only the number differs from 5 | `410f3e327a599a49453a89d0a0dd261c01dcace0ba179a856656e832c9d07355` |
+
+**Listed on 2026-12-26: 2.3.0**, from submission 6. The archive, `canva-2.3.0.tgz`, is
+`57322e920598697ef5e787a8356a5b5953caf77b690535f37de28dffad74fec4`; downloaded from the
+list after the merge, it had the same sum, and the four files are those in `addon/`.

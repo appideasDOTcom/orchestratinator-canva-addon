@@ -62,8 +62,10 @@ The promises are in `test/manifest.test.mjs` word for word: change both together
 
 ## Checks and a submission
 
-Node 24 first (`addon-kit`). `test:breakages` starts many Node processes and took about
-two minutes on a busy Mac: run it alone, and give it a line for each new check.
+Node 24 first (`addon-kit`). `test:breakages` starts many Node processes: 22 seconds
+on a quiet Mac, nearly two minutes on a busy one: run it alone, and give it a line for each new check. A red one
+counts only if it is red for its own reason: a breakage that leaves broken JSON fails every
+test, so the script refuses those.
 
 ```sh
 npm install

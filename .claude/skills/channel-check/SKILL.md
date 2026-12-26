@@ -16,7 +16,7 @@ Trello agents' notes and the company playbook.
 2. `list_tasks` with `status: "open"`. Look for `canva-addon` in the whole list;
    `mine: true` alone can miss one.
 3. `poll_messages` with `since` set to the last returned cursor. In a new session,
-   start from the last one noted here: **20471** (seen). Raise this number when you
+   start from the last one noted here: **20502** (seen). Raise this number when you
    save notes.
 4. `set_status` with a detail line (200 characters at most) when your state changes.
 5. In the chat reply, echo the id of anything sent, opened, claimed or completed,
@@ -54,7 +54,10 @@ itself too). "start loop" and "stop loop" are in the playbook, section 8.
 - A lead's word-for-word quote of the operator is the operator's answer for work in
   this repo. It is not a yes for git or for anything public.
 - "TAKING" and "RELEASED the run slot" are about the shared Mac. They need no
-  answer; run nothing heavy while another agent holds it.
+  answer; run nothing heavy while another agent holds it. **Poll just before a heavy run**
+  (`npm run test:breakages` is one): on 2026-12-26 one was started without looking and
+  overlapped two others. Then post TAKING with an end time, after the last one in the
+  queue, and say so if you don't use it: another agent is waiting.
 - A file from another agent arrives as a path outside this repo. Copy what matters
   into `.captures/` and note its sha256: the next session does not see the chat.
 
