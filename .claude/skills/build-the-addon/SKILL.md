@@ -14,6 +14,7 @@ evidence in `docs/testing.md`.
 **Expect it.** `search-designs` and `search-folders` are marked by Canva as old: when
 `search-items` appears they may go, and the add-on then has no search. The app leaves out a
 tool the server lacks **without a word**, so the first sign is an agent that can't do something.
+`npm run check:live` looks for both on Canva's public page, with no sign-in.
 
 1. Get a fresh `tools/list` (`real-calls`: it needs a sign-in). Keep it in `.captures/`,
    never in git: it is Canva's text.

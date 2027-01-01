@@ -6,6 +6,7 @@
 |---|---|---|
 | `npm test` | The manifest names only tools in `test/canva-names.json` and asks where that file decided it should; the address, the eleven scopes, `sites`, the name and the shared-floor setting are as written down; the README's promises are there word for word. Broken copies are seen to fail | Whether Canva still has those tools, or whether a README sentence is true |
 | `node test/check-names.mjs addon test/canva-names.json <the server's list>` | The same, and every argument of every tool that changes something, held to the list the server answered with | That list needs a sign-in and is not kept in this repository |
+| `npm run check:live` | 28 of the 30 tools are still named on Canva's public page, and `search-items`, which is to replace the two old searches, isn't there yet. It needs no sign-in | `edit-design` and `read-design`, which the page doesn't name; any argument. The page has named tools the server didn't have, so only a signed-in reading is proof |
 | `test/real-calls.test.mjs`, in `npm test` | `scripts/real-calls.mjs` tells a success from a refusal, a failed job, a missing scope and a call that never arrived, and makes no call twice | It uses a stand-in: the script itself has not been run on Canva |
 | `test/make-submission.test.mjs`, in `npm test` | `scripts/make-submission.sh` refuses what is not a submission number before it does anything | The packing |
 | `npm run test:breakages` | Each check goes red when what it holds is broken in a copy. An unbroken copy is seen green first | It runs when somebody runs it, and breaks only what its list names |
@@ -16,6 +17,13 @@
 Run them with Node 24 or later: `npm install`, `npm test`, `npm run lint`,
 `npm run test:breakages`. The audit before the listing is in `docs/qa-audit-2026-12-26.md`. For the
 list's tools, see https://github.com/appideasDOTcom/orchestratinator-add-ons.
+
+## Readings of Canva's tools
+
+| Date | How | Seen |
+|---|---|---|
+| 2026-12-26 | The server's list, signed in | 30 of 30, arguments too |
+| 2027-01-01 | `npm run check:live` | 28 of 28, and no `search-items` |
 
 ## Real calls, 2026-12-26
 
