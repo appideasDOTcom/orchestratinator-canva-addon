@@ -6,6 +6,7 @@
 |---|---|---|
 | `npm test` | The manifest names only tools in `test/canva-names.json` and asks where that file decided it should; the address, the eleven scopes, `sites`, the name and the shared-floor setting are as written down; the README's promises are there word for word. Broken copies are seen to fail | Whether Canva still has those tools, or whether a README sentence is true |
 | `node test/check-names.mjs addon test/canva-names.json <the server's list>` | The same, and every argument of every tool that changes something, held to the list the server answered with | That list needs a sign-in and is not kept in this repository |
+| `npm run check:live` | 28 of the 30 tools are still named on Canva's public page, and `search-items`, which is to replace the two old searches, isn't there yet. It needs no sign-in | `edit-design` and `read-design`, which the page doesn't name; any argument. The page has named tools the server didn't have, so only a signed-in reading is proof |
 | `test/real-calls.test.mjs`, in `npm test` | `scripts/real-calls.mjs` tells a success from a refusal, a failed job, a missing scope and a call that never arrived, and makes no call twice | It uses a stand-in: the script itself has not been run on Canva |
 | `test/make-submission.test.mjs`, in `npm test` | `scripts/make-submission.sh` refuses what is not a submission number before it does anything | The packing |
 | `npm run test:breakages` | Each check goes red when what it holds is broken in a copy. An unbroken copy is seen green first | It runs when somebody runs it, and breaks only what its list names |
@@ -16,6 +17,13 @@
 Run them with Node 24 or later: `npm install`, `npm test`, `npm run lint`,
 `npm run test:breakages`. The audit before the listing is in `docs/qa-audit-2026-12-26.md`. For the
 list's tools, see https://github.com/appideasDOTcom/orchestratinator-add-ons.
+
+## Readings of Canva's tools
+
+| Date | How | Seen |
+|---|---|---|
+| 2026-12-26 | The server's list, signed in | 30 of 30, arguments too |
+| 2027-01-01 | `npm run check:live` | 28 of 28, and no `search-items` |
 
 ## Real calls, 2026-12-26
 
@@ -95,6 +103,9 @@ are back when the guest leaves. The desktop app's developer ran it, not this rep
 
 ## Still to see
 
+The add-on needs app 0.20.0 or later, which was not released on 2026-12-26. The runs in the
+app above were on 0.2.1; the listed 2.3.0 has the same settings and other README words.
+
 1. In the app: that `merge-designs` with `design_id` and the tools that always ask do ask.
 2. `create-design-from-brand-template` on an account that has a template.
 3. By a person: whether Canva's version history brings back the words from before a save.
@@ -122,3 +133,7 @@ Looked up on 2026-12-26. The add-on can't delete, so a person removes them:
 | 4 | 0.2.2: README words from the run in the app and the four calls | `de60aa3531b050a464949b102d7099ce37b24baeeaabb5445ecfff9a08adcbaa` |
 | 5 | 0.2.3: the README says again that an agent can change a draft without asking | `190cbe3abf37e78dbbfb1b254f585a6a7b48475f63af3f82895e2d33583896b6` |
 | 6 | **2.3.0, the operator's number for the list**; only the number differs from 5 | `410f3e327a599a49453a89d0a0dd261c01dcace0ba179a856656e832c9d07355` |
+
+**Listed on 2026-12-26: 2.3.0**, from submission 6. The archive, `canva-2.3.0.tgz`, is
+`57322e920598697ef5e787a8356a5b5953caf77b690535f37de28dffad74fec4`; downloaded from the
+list after the merge, it had the same sum, and the four files are those in `addon/`.

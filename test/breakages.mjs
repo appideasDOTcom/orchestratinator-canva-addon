@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const MANIFEST = 'test/manifest.test.mjs';
+const LIVE = 'test/check-live.test.mjs';
 const CALLS = 'test/real-calls.test.mjs';
 const SUBMISSION = 'test/make-submission.test.mjs';
 const TOGETHER = Math.max(2, availableParallelism() - 2);
@@ -69,6 +70,16 @@ const breakages = {
   ]],
   'package.json': [MANIFEST, [['"version": "', '"version": "9']]],
   'package-lock.json': [MANIFEST, [['"version": "', '"version": "9']]],
+  'scripts/check-live.mjs': [LIVE, [
+    ['if (answer.status !== 200) stop', 'if (false) stop'],
+    ['(?<![\\\\w-])', ''],
+    ['(?![\\\\w-])', ''],
+    ['if (gone.length === names.length) stop', 'if (false) stop'],
+    ['if (gone.length) say', 'if (false) say'],
+    ['gone.length || come.length ? 1 : 0', 'come.length ? 1 : 0'],
+    ['gone.length || come.length ? 1 : 0', 'gone.length ? 1 : 0'],
+    ['.filter((name) => !NOT_ON_IT.includes(name))', ''],
+  ]],
   'test/check-names.mjs': [MANIFEST, [
     ['for (const name of twice(server.tools)) fault', 'for (const name of []) fault'],
     ['for (const name of twice(entries.map(({ tool }) => tool))) fault', 'for (const name of []) fault'],

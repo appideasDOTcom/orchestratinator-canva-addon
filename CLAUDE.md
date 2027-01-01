@@ -8,14 +8,16 @@ Keep it current in the same pass as the change that makes it untrue.
 
 ## State, 2026-12-26
 
-**Version 2.3.0 is packed for the list and not listed yet.** Reviewed by the list's
-owner, called on real Canva on its own eleven scopes, and used by real agents in the
-app; the floor with a guest passed on a real sign-in. **It passed QA on 2026-12-26** (20471): the
-four findings were in the tests and are closed, and `addon/` did not change
-(`docs/qa-audit-2026-12-26.md`). It waits for the operator's go. Until then nothing in
-`addon/`, `test/` or `scripts/` changes, and no pull request is opened. The list branch starts from the
-public repository's `main`, not `develop` (20411). The
-operator asked for this add-on on 2026-12-26, in a round with Sentry, Notion and
+**For Canva 2.3.0 is live on the public list** since 2026-12-26 (pull request 7 there),
+and the archive on it is the one QA measured (`docs/qa-audit-2026-12-26.md`). **2.3.0 never
+changes, its README included**: a change under `addon/` is a new version, the operator picks
+the number, and `release-to-list` has the steps. Nothing is in hand.
+
+**It needs app 0.20.0 or later, which is not released yet** (the operator, 2026-12-26: a
+near-future session, with its own QA). That release is the first chance to use 2.3.0 itself
+in the app: `docs/testing.md`, "Still to see", has what to look for.
+
+The operator asked for this add-on on 2026-12-26, in a round with Sentry, Notion and
 Linear that `coordinator-2` leads. `addon/` is "For Canva": a sign-in, 30 tools, no
 window. `docs/design.md` has the choices and why, and what is open; `docs/testing.md`
 has what was seen.

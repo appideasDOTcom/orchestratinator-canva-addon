@@ -5,25 +5,35 @@ description: Take For Canva from ready to live on the public add-ons list, or ma
 
 # Onto the public list
 
-**Not done from here yet.** Trello's agent did it for Trello 1.1.1. Its skill,
-`../orchestratinator-trello-addon/.claude/skills/release-to-list/SKILL.md`, has the
-commands; read it whole. This page is what is different for Canva.
+Done once from here, on 2026-12-26: For Canva 2.3.0, pull request 7 of the add-ons
+repository. The commands are in Trello's skill,
+`../orchestratinator-trello-addon/.claude/skills/release-to-list/SKILL.md`: read it whole,
+and use `canva` for `trello`. This page is what is different, and what the first time showed.
 
 ## The order
 
-1. **QA first.** The operator opens it. Leave `addon/` and `test/` still while QA measures.
-2. A finding that changes a file: fix it with a test, run every check (`build-the-addon`),
-   `scripts/make-submission.sh <next number>`, send it to `orchestratinator-add-ons`,
-   `coordinator-2` and QA. **Until 2.3.0 is listed the number stays 2.3.0**, by the
-   operator's word. `make-submission.sh` then still packs, because the list does not hold it.
-3. The operator's go, **typed in this window**, naming the branch, commit, push and pull
-   request. A quote on the channel is enough for work in this repo, not for that.
-4. The pull request, by Trello's commands, with `canva` for `trello` and "For Canva 2.3.0"
-   in the title. Start from the public repository's **`main`**. The archive's sha256 has to
-   be the one in `docs/testing.md` for the last submission.
-5. Four add-ons are waiting together. If another is merged first, start again from the new
-   `main` and pack again: `index.json` has changed.
-6. The operator merges. Then compare the live archive's sha256, bring `CLAUDE.md`,
+1. **Raise the version first.** 2.3.0 is listed and never changes. The operator picks the
+   number.
+2. **QA.** The operator opens it. Leave `addon/` and `test/` still while QA measures. A
+   finding that changes a file: fix it with a test and a breakage, and run every check
+   (`build-the-addon`). If `addon/` changed, also `scripts/make-submission.sh <next number>`,
+   and send that to `orchestratinator-add-ons`, `coordinator-2` and QA. QA's report, scripts
+   and evidence are in QA's own repository, readable from here: its breakage lists show
+   exactly what stayed green. Count its figures again before copying one into the report.
+   QA measures the tree itself, so ask before repeating its long runs.
+3. The report, `docs/qa-audit-<date>.md`, in the shape of the last one.
+4. **Prepare without committing:** a fresh clone in `/tmp`, and the pull request's text in
+   `.captures/`. Read each sentence of it against the README and `docs/testing.md`: the first
+   draft said that putting pages of several designs together runs without asking.
+5. The operator's go, **typed in this window**, naming the branch, commit, push and pull
+   request. A quote on the channel is enough for work in this repo, not for that. If other
+   add-ons wait too, the lead says whose turn it is: hold the yes until then.
+6. At the turn: fetch the list's `main` again, branch, pack, and stop if the archive's sum is
+   not QA's. Commit, `check --base`, push, open, each push a command of its own. The first
+   push was answered "repeat the identical call once": the same command then went through. `check` and `judge` took about two minutes.
+7. The operator merges. Download the archive and the four files from the
+   list's `main` and compare them with `addon/`; in `index.json` the entries are under
+   `addons`, each with its `manifest`. Then bring `CLAUDE.md`, `README.md`,
    `docs/testing.md` and the memory up to date, and tell the operator the test items can go
    (`docs/testing.md`, "Left in the operator's account").
 

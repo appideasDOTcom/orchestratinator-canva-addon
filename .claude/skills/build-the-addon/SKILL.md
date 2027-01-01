@@ -14,6 +14,7 @@ evidence in `docs/testing.md`.
 **Expect it.** `search-designs` and `search-folders` are marked by Canva as old: when
 `search-items` appears they may go, and the add-on then has no search. The app leaves out a
 tool the server lacks **without a word**, so the first sign is an agent that can't do something.
+`npm run check:live` looks for both on Canva's public page, with no sign-in.
 
 1. Get a fresh `tools/list` (`real-calls`: it needs a sign-in). Keep it in `.captures/`,
    never in git: it is Canva's text.
@@ -62,8 +63,10 @@ The promises are in `test/manifest.test.mjs` word for word: change both together
 
 ## Checks and a submission
 
-Node 24 first (`addon-kit`). `test:breakages` starts many Node processes and took about
-two minutes on a busy Mac: run it alone, and give it a line for each new check.
+Node 24 first (`addon-kit`). `test:breakages` starts many Node processes: 22 seconds
+on a quiet Mac, nearly two minutes on a busy one: run it alone, and give it a line for each new check. A red one
+counts only if it is red for its own reason: a breakage that leaves broken JSON fails every
+test, so the script refuses those.
 
 ```sh
 npm install
